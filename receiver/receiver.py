@@ -4,8 +4,8 @@ import numpy as np
 import threading
 
 # Configuration
-BROKER = "127.0.0.1"  # TODO: Modificați cu IP-ul brokerului vostru
-PORT = 1883
+BROKER = "172.20.10.6"  # TODO: Modificați cu IP-ul brokerului vostru
+PORT = 8883
 TOPIC_IMAGE = "ssproject/images"
 TOPIC_COMMAND = "ssproject/commands"
 
@@ -41,6 +41,7 @@ def on_message(client, userdata, msg):
 def main():
     global running, latest_frame
     client = mqtt.Client()
+    client.tls_set(ca_certs="../certs/ca.crt")
     client.on_connect = on_connect
     client.on_message = on_message
 
@@ -68,8 +69,6 @@ def main():
 
             # Handle GUI events and keyboard input (main thread only)
             key = cv2.waitKey(30) & 0xFF
-
-            print(key)
 
             if key == ord('q'):
                 running = False
